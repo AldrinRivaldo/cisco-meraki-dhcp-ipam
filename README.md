@@ -2,21 +2,19 @@
 
 [01 · Client VPN](https://github.com/AldrinRivaldo/cisco-meraki-client-vpn)  /  [02 · Group Policy](https://github.com/AldrinRivaldo/cisco-meraki-group-policy-traffic-shaping)  /  **03 · DHCP & IPAM**
 
-I documented how one Meraki DHCP scope combines automatic addressing with fixed assignments for devices that need a predictable LAN address.
+I documented DHCP on **VLAN 80** with subnet `192.168.xxx.0/24`. The third octet is masked for privacy. The final capture also shows the next scope, **VLAN 201** with a **/28** prefix. Its DHCP settings are outside the captured view.
 
-| Fixed assignment rows | Lease time | DNS servers | Reserved IP ranges |
-|---:|---|---:|---:|
-| **94** | 1 day | 2 | 0 |
+| VLAN | Subnet | Lease | DNS servers | Reserved ranges |
+|---|---|---|---:|---:|
+| 80 | `192.168.xxx.0/24` | 1 day | 2 | 0 |
 
-## 01 · DHCP service
+## 01 · VLAN 80 and DHCP service
 
-[![Dashboard showing the DHCP server, one-day lease, custom DNS and no reserved ranges](evidence/01-dhcp.png)](evidence/01-dhcp.png)
+[![Full Meraki Dashboard showing VLAN 80, the /24 prefix, DHCP settings and first six mappings](evidence/01-dashboard.png)](evidence/01-dashboard.png)
 
 The Dashboard shows **Run a DHCP server** with a one-day lease and two explicitly configured DNS resolvers. Mandatory DHCP and boot options are disabled. No special DHCP options are listed.
 
 ## 02 · Fixed IP assignments
-
-[![Six fixed assignment rows with client names, MAC addresses and LAN IPs concealed individually](evidence/02-assignments.png)](evidence/02-assignments.png)
 
 The empty **Reserved IP ranges** section and the populated **Fixed IP assignments** table serve different purposes. A reserved range sets aside a block of addresses. A fixed assignment maps a specific client MAC address to a LAN IP. This scope uses individual mappings.
 
@@ -24,13 +22,13 @@ The empty **Reserved IP ranges** section and the populated **Fixed IP assignment
 
 | Dashboard capture | Visible rows | Running total |
 |---|---:|---:|
-| [01 · Table header and first entries](evidence/02-assignments.png) | 6 | 6 |
-| [02 · Continuation](evidence/03-assignments.png) | 23 | 29 |
-| [03 · Continuation](evidence/04-assignments.png) | 23 | 52 |
-| [04 · Continuation](evidence/05-assignments.png) | 23 | 75 |
-| [05 · End of table](evidence/06-assignments.png) | 19 | **94** |
+| [01 · Table header and first entries](evidence/01-dashboard.png) | 6 | 6 |
+| [02 · Continuation](evidence/02-dashboard.png) | 23 | 29 |
+| [03 · Continuation](evidence/03-dashboard.png) | 23 | 52 |
+| [04 · Continuation](evidence/04-dashboard.png) | 23 | 75 |
+| [05 · End of table and VLAN 201](evidence/05-dashboard.png) | 19 | **94** |
 
-The count reflects visible configuration rows across five captures. Active leases, unique devices and successful renewals cannot be established from this table alone.
+The 94 visible rows include an overlapping entry at the boundary of captures 04 and 05. Active leases, unique devices and successful renewals cannot be established from this table alone.
 
 ## 03 · How I would verify a mapping
 
@@ -40,4 +38,4 @@ The count reflects visible configuration rows across five captures. Active lease
 
 These are proposed checks. The available evidence covers the Dashboard configuration only.
 
-*Site names, VLAN identifiers, client names, MAC addresses and internal IPs have been removed from the published images.*
+*All five captures retain their original dimensions. Site and VLAN names, client identifiers, MAC addresses, LAN IPs and portions of subnet addresses are masked.*
